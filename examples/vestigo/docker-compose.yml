@@ -1,0 +1,32 @@
+services:
+
+  vestigo:
+    image: ghcr.io/cmgfender/vestigo:latest
+    container_name: vestigo
+    restart: unless-stopped
+    environment:
+      - TZ=Europe/Berlin
+      - PUID=1000
+      - PGID=1000
+      - VESTIGO_PASSWORD=ChangeMe # required when reached under a public domain name
+      #- VESTIGO_TRUST_PROXY=true # only behind a reverse proxy
+      #- VESTIGO_SECURE_COOKIE=true # only when served over HTTPS
+    volumes:
+      - ${DOCKER_VOLUME_STORAGE:-/mnt/docker-volumes}/vestigo/data:/data
+    ports:
+      - 7720:7720
+    expose:
+      - 7720
+    #networks:
+    #  - proxy
+    #labels:
+    #  - traefik.enable=true
+    #  - traefik.http.routers.vestigo.rule=Host(`vestigo.example.com`)
+    #  - traefik.http.services.vestigo.loadbalancer.server.port=7720
+    #  - traefik.docker.network=proxy
+    #  # Part for optional traefik middlewares
+    #  - traefik.http.routers.vestigo.middlewares=local-ipwhitelist@file,basic-auth@file
+
+#networks:
+#  proxy:
+#    external: true

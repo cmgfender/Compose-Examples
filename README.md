@@ -459,6 +459,7 @@ Multiplayer game servers, browser games and utilities for managing game servers.
 - [posio](examples/posio) - A multiplayer geography game using Websockets.
 - [Monkeytype](examples/monkeytype) - The most customizable typing website with a minimalistic design and a ton of features. Test yourself in various modes, track your progress and improve your speed.
 - [GZCTF](examples/gzctf) - The GZ::CTF project, an open source CTF platform.
+- [Vestigo](examples/vestigo) - A self-hosted game tracker that keeps play time, sessions and achievements from Steam, Xbox, PlayStation, Nintendo and more in one place.
 
 ### Metrics & Metric Collection
 
